@@ -1,19 +1,3 @@
-
-
-/* 
-
-solid OBJECT
-  facet normal 0.000000 0.000000 1.000000
-    outer loop
-      vertex -0.000000 44.000000 0.000000
-      vertex 0.000000 0.000000 0.000000
-      vertex 22.000000 -0.000000 0.000000
-    endloop
-  endfacet
-endsolid OBJECT 
-
-*/
-
 let normal_1 = 123
 let normal_2 = 123
 let normal_3 = 123
@@ -40,7 +24,6 @@ let stl_file =
 `solid object
     ${facet}
 endsolid object`
-
 
 
 

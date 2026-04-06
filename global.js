@@ -12,6 +12,9 @@ window.g = {
     fps_60: 1000 / 60,
     fps_90: 1000 / 90,
     fps_120: 1000 / 120,
+
+    mouse_x: 0,
+    mouse_y: 0,
 };
 
 const global_fps = g.fps_60 
