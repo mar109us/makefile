@@ -110,9 +110,24 @@ function canvas_render() {
         angle += 360
     }
 
-    console.log(angle)
+/*     console.log(angle) */
+
 
     }
+
+    if (click_count === 2) {
+        let radians = 360 * (Math.PI / 180)
+
+        let length = 100
+
+        line_x2 = line_x1 + (Math.cos(radians) * length)
+        line_y2 = line_y1 + (Math.sin(radians) * length)
+
+        place_x2 = line_x1 + (Math.cos(radians) * length) - 3
+        place_y2 = line_y1 + (Math.sin(radians) * length) - 3
+    }
+
+ 
 
 
     canvas.style.position = "absolute"
