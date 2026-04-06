@@ -43,13 +43,9 @@ function input_show() {
     input.forEach(each_input => {
         each_input.style.left = line_x1 + ((line_x2 - line_x1) / 2)
 
-        if (line_y1 > line_y2){
-            each_input.style.top = line_y1 + 5
-        }
-        if (line_y1 < line_y2) {
-            each_input.style.top = line_y2 + 5
-        }
-        
+            each_input.style.left = place_x1
+
+            each_input.style.top = line_y2 + 5        
     })
 }
 
@@ -57,7 +53,8 @@ function input_show() {
 input_hide()
 
 
-
+let init_length = 200
+let init_angle = 0
 
 canvas.addEventListener("click", () => {
 
@@ -67,13 +64,11 @@ canvas.addEventListener("click", () => {
         place_x1 = g.mouse_x
         place_y1 = g.mouse_y
 
+        place_x2 = place_x1 + init_length
+        place_y2 = place_y1
+
         line_x1 = place_x1 + 3
         line_y1 = place_y1 + 3
-    }
-
-    if (click_count === 2) {
-        place_x2 = g.mouse_x
-        place_y2 = g.mouse_y
 
         line_x2 = place_x2 + 3
         line_y2 = place_y2 + 3
@@ -98,11 +93,7 @@ canvas.addEventListener("click", () => {
 
 function canvas_render() {
 
-    if (click_count === 1) {
-    line_x2 = g.mouse_x
-    line_y2 = g.mouse_y
-
-
+    if (click_count === 5) {
 
     let angle = Math.round(Math.atan2(line_y1 - line_y2, line_x2 - line_x1) * (180 / Math.PI))
 
@@ -115,7 +106,7 @@ function canvas_render() {
 
     }
 
-    if (click_count === 2) {
+    if (click_count === 5) {
         let radians = 360 * (Math.PI / 180)
 
         let length = 100
