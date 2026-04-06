@@ -12,20 +12,76 @@ let place = false
 
 let place_x1 = -100
 let place_y1 = -100
+
 let place_x2 = -100
 let place_y2 = -100
 
+let line_x1 = -100
+let line_y1 = -100
+
+let line_x2 = -100
+let line_y2 = -100
+
 let click_count = 0
 
+const box_set_length = document.getElementById("box_set_length")
+
+const input = document.querySelectorAll('.input')
+
+function input_hide() {
+    input.forEach(each_input => {
+        each_input.style.position = "relative"
+        each_input.style.zIndex = "10"
+        each_input.style.visible = "false"
+        each_input.style.left = "-100"
+        each_input.style.top = "-100"
+        each_input.style.font = "20px sans-serif"
+    })
+}
+
+function input_show() {
+        input.forEach(each_input => {
+            console.log(line_x1)
+            console.log(line_x2)
+            each_input.style.left = line_x1 + ((line_x2 - line_x1) / 2)
+
+            if (line_y1 > line_y2){
+                each_input.style.top = line_y1 + 5
+            }
+            if (line_y1 < line_y2) {
+                each_input.style.top = line_y2 + 5
+            }
+            
+        })
+}
+
+
+input_hide()
+
 canvas.addEventListener("click", () => {
+
     click_count += 1
+
     if (click_count === 1) {
         place_x1 = g.mouse_x
         place_y1 = g.mouse_y
+
+
     }
+
     if (click_count === 2) {
+
         place_x2 = g.mouse_x
         place_y2 = g.mouse_y
+
+        line_x1 = place_x1 + 6
+        line_y1 = place_y1 + 3
+
+        line_x2 = place_x2
+        line_y2 = place_y2 + 3
+
+        input_show()
+        
     }
     if (click_count > 2) {
         click_count = 0
@@ -33,6 +89,11 @@ canvas.addEventListener("click", () => {
         place_y1 = -100
         place_x2 = -100
         place_y2 = -100
+        line_x1 = -100
+        line_y1 = -100
+        line_x2 = -100
+        line_y2 = -100
+        input_hide()
     }
 })
 
@@ -51,9 +112,17 @@ function canvas_render() {
 
 
 
-    ctx.fillStyle = "rgb(147, 208, 181)"
-    ctx.fillRect(place_x1, place_y1, 5, 5)
-    ctx.fillRect(place_x2, place_y2, 5, 5)
+    ctx.fillStyle = "rgb(115, 172, 194)"
+    ctx.fillRect(place_x1, place_y1, 6, 6)
+    ctx.fillRect(place_x2, place_y2, 6, 6)
+
+
+    ctx.beginPath()
+    ctx.moveTo(line_x1, line_y1)
+    ctx.lineTo(line_x2, line_y2)
+    ctx.strokeStyle = "rgb(115, 172, 194)"
+    ctx.stroke()
+
 
 }
 
