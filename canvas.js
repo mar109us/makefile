@@ -52,7 +52,6 @@ function input_show() {
 
 input_hide()
 
-
 let init_length = 200
 let init_angle = 0
 
