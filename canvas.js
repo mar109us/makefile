@@ -48,7 +48,6 @@ function input_show() {
             each_input.style.top = line_y2 + 5        
     })
 }
-asd
 
 input_hide()
 
