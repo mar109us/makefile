@@ -53,7 +53,6 @@ function input_show() {
     })
 }
 
-asd
 
 input_hide()
 
