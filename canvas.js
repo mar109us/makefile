@@ -57,7 +57,6 @@ function input_show() {
 input_hide()
 
 
-
 canvas.addEventListener("click", () => {
 
     click_count += 1
