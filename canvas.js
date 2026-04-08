@@ -24,7 +24,7 @@ let line_y2 = -100
 
 let click_count = 0
 
-const box_set_length = document.getElementById("box_set_length")
+
 
 const input = document.querySelectorAll('.input')
 
@@ -88,10 +88,26 @@ canvas.addEventListener("click", () => {
     }
 })
 
+let form_data = document.getElementById("box_set_length")
+
+let submit_button = document.getElementById("form_input")
+
+submit_button.addEventListener("submit", (e) => {
+    e.preventDefault()
+
+    console.log(form_data.value)
+    
+    submit_button.reset()
+
+})
+
+
+
 
 function canvas_render() {
 
-    if (click_count === 5) {
+
+/*     if (click_count === 5) {
 
     let angle = Math.round(Math.atan2(line_y1 - line_y2, line_x2 - line_x1) * (180 / Math.PI))
 
@@ -99,7 +115,7 @@ function canvas_render() {
         angle += 360
     }
 
-/*     console.log(angle) */
+    console.log(angle)
 
 
     }
@@ -114,7 +130,7 @@ function canvas_render() {
 
         place_x2 = line_x1 + (Math.cos(radians) * length) - 3
         place_y2 = line_y1 + (Math.sin(radians) * length) - 3
-    }
+    } */
 
  
 
