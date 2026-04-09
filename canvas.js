@@ -1,7 +1,7 @@
 const canvas = document.getElementById("canvas")
 const ctx = canvas.getContext("2d")
 
-
+asd
 
 onmousemove = function(e) {
     g.mouse_x = e.clientX
