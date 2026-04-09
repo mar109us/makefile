@@ -88,20 +88,39 @@ canvas.addEventListener("click", () => {
     }
 })
 
+
+function line_set_length() {
+    let line_length = form_data.value
+    console.log(line_length)
+    
+}
+
 let form_data = document.getElementById("box_set_length")
 
 let submit_button = document.getElementById("form_input")
+
+let submit_amount = 0
 
 submit_button.addEventListener("submit", (e) => {
     e.preventDefault()
 
     console.log(form_data.value)
+
+
+    if (submit_button) {
+        console.log(submit_amount)
+    }
+
+
+
+    line_set_length()
+
+    submit_amount += 1
     
-    submit_button.reset()
 
 })
 
-
+submit_button.reset()
 
 
 function canvas_render() {
