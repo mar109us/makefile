@@ -8,48 +8,81 @@ onmousemove = function(e) {
     g.mouse_y = e.clientY
 }
 
-let place = false
-
-let place_x1 = -100
-let place_y1 = -100
-
-let place_x2 = -100
-let place_y2 = -100
-
-let line_x1 = -100
-let line_y1 = -100
-
-let line_x2 = -100
-let line_y2 = -100
-
-let click_count = 0
 
 
 
 const input = document.querySelectorAll('.input')
 
 function input_hide() {
-    input.forEach(each_input => {
-        each_input.style.position = "relative"
-        each_input.style.zIndex = "10"
-        each_input.style.visible = "false"
-        each_input.style.left = "-100"
-        each_input.style.top = "-100"
-        each_input.style.font = "20px sans-serif"
+    input.forEach(i => {
+        i.style.position = "relative"
+        i.style.zIndex = "10"
+        i.style.left = "-100"
+        i.style.top = "-100"
+        i.style.font = "20px sans-serif"
     })
 }
 
 function input_show() {
-    input.forEach(each_input => {
-        each_input.style.left = line_x1 + ((line_x2 - line_x1) / 2)
-
-            each_input.style.left = place_x1
-
-            each_input.style.top = line_y2 + 5        
+    input.forEach(i => {
+        i.style.left = line.x1 + ((line.x2 - line.x1) / 2)
+        i.style.top = line.y2 + 5        
     })
 }
 
 input_hide()
+
+
+
+const input_state = {
+
+    initial: initial,
+    clicked_work_area: clicked_work_area,
+
+/*     submit_no_data: ,
+    submit_length: ,
+    set_length_data: ,
+    submit_angle: ,
+    set_angle_data: , */
+}
+
+const state = {
+    current_state: null,
+    click_count: null,
+    place_active: null,
+
+    place: {
+        x1: null,
+        y1: null,
+        x2: null,
+        y2: null
+    },
+
+    line: {
+        x1: null,
+        y1: null,
+        x2: null,
+        y2: null
+    }
+}
+
+function initial() {
+    state.current_state = input_state.initial
+    state.click_count = 0
+    state.place_active = false
+    state.place.x1 = -100
+    state.place.y1 = -100
+    state.place.x2 = -100
+    state.place.y2 = -100
+    state.line.x1 = -100
+    state.line.y1 = -100
+    state.line.x2 = -100
+    state.line.y2 = -100
+}
+
+function clicked_work_area() {
+
+}
 
 let init_length = 200
 let init_angle = 0
@@ -59,31 +92,31 @@ canvas.addEventListener("click", () => {
     click_count += 1
 
     if (click_count === 1) {
-        place_x1 = g.mouse_x
-        place_y1 = g.mouse_y
+        place.x1 = g.mouse_x
+        place.y1 = g.mouse_y
 
-        place_x2 = place_x1 + init_length
-        place_y2 = place_y1
+        place.x2 = place.x1 + init_length
+        place.y2 = place.y1
 
-        line_x1 = place_x1 + 3
-        line_y1 = place_y1 + 3
+        line.x1 = place.x1 + 3
+        line.y1 = place.y1 + 3
 
-        line_x2 = place_x2 + 3
-        line_y2 = place_y2 + 3
+        line.x2 = place.x2 + 3
+        line.y2 = place.y2 + 3
 
         input_show()
     }
 
     if (click_count > 2) {
         click_count = 0
-        place_x1 = -100
-        place_y1 = -100
-        place_x2 = -100
-        place_y2 = -100
-        line_x1 = -100
-        line_y1 = -100
-        line_x2 = -100
-        line_y2 = -100
+        place.x1 = -100
+        place.y1 = -100
+        place.x2 = -100
+        place.y2 = -100
+        line.x1 = -100
+        line.y1 = -100
+        line.x2 = -100
+        line.y2 = -100
         input_hide()
     }
 })
@@ -164,12 +197,12 @@ function canvas_render() {
     canvas.height = g.max_height
 
     ctx.fillStyle = "rgb(115, 172, 194)"
-    ctx.fillRect(place_x1, place_y1, 6, 6)
-    ctx.fillRect(place_x2, place_y2, 6, 6)
+    ctx.fillRect(place.x1, place.y1, 6, 6)
+    ctx.fillRect(place.x2, place.y2, 6, 6)
 
     ctx.beginPath()
-    ctx.moveTo(line_x1, line_y1)
-    ctx.lineTo(line_x2, line_y2)
+    ctx.moveTo(line.x1, line.y1)
+    ctx.lineTo(line.x2, line.y2)
     ctx.strokeStyle = "rgb(115, 172, 194)"
     ctx.stroke()
 }
