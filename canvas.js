@@ -3,6 +3,7 @@ const ctx = canvas.getContext("2d")
 
 
 
+
 onmousemove = function(e) {
     g.mouse_x = e.clientX
     g.mouse_y = e.clientY
