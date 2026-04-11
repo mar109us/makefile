@@ -109,7 +109,7 @@ function canvas_render() {
         angle += 360
     }
 
-/*     console.log(angle) */
+/*    console.log(angle) */
 
 
     }
@@ -127,7 +127,7 @@ function canvas_render() {
     }
 
  
-    
+
 
 
     canvas.style.position = "absolute"
