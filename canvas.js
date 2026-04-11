@@ -6,9 +6,15 @@ onmousemove = function(e) {
     g.mouse_y = e.clientY
 }
 
-let form_data = document.getElementById("box_set_length")
+let form_length_data = document.getElementById("box_set_length")
+form_length_data.style.width = "100px"
 
-let submit_button = document.getElementById("form_input")
+let form_angle_data = document.getElementById("box_set_angle")
+form_angle_data.style.width = "100px"
+
+let submit_length = document.getElementById("form_input_length")
+
+let submit_angle = document.getElementById("form_input_angle")
 
 const input = document.querySelectorAll('.input')
 
@@ -16,8 +22,9 @@ function input_hide() {
     input.forEach(i => {
         i.style.position = "relative"
         i.style.zIndex = "10"
-        i.style.left = "-100px"
-        i.style.top = "-100px"
+        i.style.left = "-1000px"
+        i.style.top = "-1000px"
+        i.style.margin = "1px"
         i.style.font = "20px sans-serif"
     })
 }
@@ -31,22 +38,25 @@ function input_show() {
 
 canvas.addEventListener("click", () => {
 
-    data.click_count += 1
+    if (data.click_to_progress_state === true) {
 
-    if (data.click_count === 1) {
-        state_show_input()
+        data.click_count += 1
+
+        if (data.click_count === 1) {
+            state_show_input()
+        }
+
+        if (data.click_count === 2) {
+            init()
+        }
     }
-
-    if (data.click_count === 2) {
-        init()
-    }
-
 })
 
 const data = {
     current_state: "",
     click_count: 0,
     place_active: false,
+    click_to_progress_state: true,
     place: {x1: 0, y1: 0, x2: 0, y2: 0},
     line: {x1: 0, y1: 0, x2: 0, y2: 0},
     line_length: 0,
@@ -67,13 +77,15 @@ function init() {
     Object.assign(data.place, init_coords)
     Object.assign(data.line, init_coords)
     input_hide()
-    submit_button.reset()
+    submit_length.reset()
+    submit_angle.reset()
 }
 init()
 
 function state_show_input() {
     data.current_state = state_show_input.name
     console.log(data.current_state)
+    data.click_to_progress_state = false
 
     data.place = {
         x1: g.mouse_x,
@@ -91,33 +103,62 @@ function state_show_input() {
 
     input_show()
     read_input_value()
-    form_data.focus()
+    form_length_data.focus()
 }
 
 function read_input_value() {
     data.current_state = ""
     data.current_state = read_input_value.name
 
-    form_data.addEventListener("focus", (e) => {
+    form_length_data.addEventListener("focus", (e) => {
 
         e.preventDefault()
 
-        if (form_data.focus) {
-            console.log(data.current_state)
+        if (form_length_data.focus) {
+
         }
     })
 
-    submit_button.addEventListener("submit", (e) => {
+    submit_length.addEventListener("submit", (e) => {
 
         e.preventDefault()
 
-        if (submit_button) {
-            data.line.x2 = data.line.x1 + Number(form_data.value)
+        if (submit_length) {
+            data.line.x2 = data.line.x1 + Number(form_length_data.value)
             data.place.x2 = data.line.x2
             console.log("length: ", data.line.x2)
 
         }
     })
+
+    submit_angle.addEventListener("submit", (e) => {
+
+        e.preventDefault()
+
+            if (submit_angle) {
+                console.log("angle: ", Number(form_angle_data.value))
+
+                let radians = Number(form_angle_data.value) * (Math.PI / -180)
+
+                
+                console.log("length in angle calc: ", Number(form_length_data.value))
+
+                data.line.x2 = data.line.x1 + (Math.cos(radians) * Number(form_length_data.value))
+                data.line.y2 = data.line.y1 + (Math.sin(radians) * Number(form_length_data.value))
+
+                data.place.x2 = data.line.x1 + (Math.cos(radians) * Number(form_length_data.value)) - 3
+                data.place.y2 = data.line.y1 + (Math.sin(radians) * Number(form_length_data.value)) - 3
+
+                console.log(data.line, data.place)
+
+        /*         data.line.x2 = data.line.x1 + Number(form_angle_data.value)
+                data.place.x2 = data.line.x2
+                console.log("angle: ", data.line.x2) */
+
+        }
+    })
+
+
 }
 
 function state_set_line_length() {
@@ -206,15 +247,16 @@ function canvas_render() {
     canvas.width = g.max_width
     canvas.height = g.max_height
 
-    ctx.fillStyle = "rgb(115, 172, 194)"
-    ctx.fillRect(data.place.x1, data.place.y1, data.place_point_size, data.place_point_size)
-    ctx.fillRect(data.place.x2, data.place.y2, data.place_point_size, data.place_point_size)
-
     ctx.beginPath()
     ctx.moveTo(data.line.x1, data.line.y1)
     ctx.lineTo(data.line.x2, data.line.y2)
     ctx.strokeStyle = "rgb(115, 172, 194)"
     ctx.stroke()
+    
+    ctx.fillStyle = "rgb(0, 183, 255)"
+    ctx.fillRect(data.place.x1, data.place.y1, data.place_point_size, data.place_point_size)
+    ctx.fillRect(data.place.x2, data.place.y2, data.place_point_size, data.place_point_size)
+
 }
 
 
