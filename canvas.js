@@ -6,6 +6,10 @@ onmousemove = function(e) {
     g.mouse_y = e.clientY
 }
 
+let form_data = document.getElementById("box_set_length")
+
+let submit_button = document.getElementById("form_input")
+
 const input = document.querySelectorAll('.input')
 
 function input_hide() {
@@ -25,30 +29,6 @@ function input_show() {
     })
 }
 
-function line_set_length() {
-    let line_length = form_data.value
-    console.log(line_length)
-}
-
-let form_data = document.getElementById("box_set_length")
-
-let submit_button = document.getElementById("form_input")
-
-let submit_amount = 0
-
-submit_button.addEventListener("submit", (e) => {
-
-    e.preventDefault()
-    console.log(form_data.value)
-
-    if (submit_button) {
-        console.log(submit_amount)
-    }
-
-    line_set_length()
-    submit_amount += 1
-})
-
 canvas.addEventListener("click", () => {
 
     data.click_count += 1
@@ -64,15 +44,24 @@ canvas.addEventListener("click", () => {
 })
 
 const data = {
+    current_state: "",
     click_count: 0,
     place_active: false,
     place: {x1: 0, y1: 0, x2: 0, y2: 0},
-    line: {x1: 0, y1: 0, x2: 0, y2: 0}
+    line: {x1: 0, y1: 0, x2: 0, y2: 0},
+    line_length: 0,
+    place_point_size: 6,
+    place_line_offset: 0
 }
+
+data.place_line_offset = data.place_point_size / 2
 
 const init_coords = {x1: -100, y1: -100, x2: -100, y2: -100}
 
 function init() {
+    data.current_state = init.name
+    console.log(data.current_state)
+
     data.click_count = 0
     data.place_active = false
     Object.assign(data.place, init_coords)
@@ -83,6 +72,9 @@ function init() {
 init()
 
 function state_show_input() {
+    data.current_state = state_show_input.name
+    console.log(data.current_state)
+
     data.place = {
         x1: g.mouse_x,
         y1: g.mouse_y,
@@ -91,13 +83,46 @@ function state_show_input() {
     }
 
     data.line = {
-        x1: data.place.x1 + 3,
-        y1: data.place.y1 + 3,
-        x2: data.place.x2 + 3,
-        y2: data.place.y2 + 3
+        x1: data.place.x1 + data.place_line_offset,
+        y1: data.place.y1 + data.place_line_offset,
+        x2: data.place.x2 + data.place_line_offset,
+        y2: data.place.y2 + data.place_line_offset
     }
 
     input_show()
+    read_input_value()
+    form_data.focus()
+}
+
+function read_input_value() {
+    data.current_state = ""
+    data.current_state = read_input_value.name
+
+    form_data.addEventListener("focus", (e) => {
+
+        e.preventDefault()
+
+        if (form_data.focus) {
+            console.log(data.current_state)
+        }
+    })
+
+    submit_button.addEventListener("submit", (e) => {
+
+        e.preventDefault()
+
+        if (submit_button) {
+            data.line.x2 = data.line.x1 + Number(form_data.value)
+            data.place.x2 = data.line.x2
+            console.log("length: ", data.line.x2)
+
+        }
+    })
+}
+
+function state_set_line_length() {
+    data.current_state = state_set_line_length.name
+    console.log(data.current_state)
 }
 
 let init_length = 200
@@ -182,8 +207,8 @@ function canvas_render() {
     canvas.height = g.max_height
 
     ctx.fillStyle = "rgb(115, 172, 194)"
-    ctx.fillRect(data.place.x1, data.place.y1, 6, 6)
-    ctx.fillRect(data.place.x2, data.place.y2, 6, 6)
+    ctx.fillRect(data.place.x1, data.place.y1, data.place_point_size, data.place_point_size)
+    ctx.fillRect(data.place.x2, data.place.y2, data.place_point_size, data.place_point_size)
 
     ctx.beginPath()
     ctx.moveTo(data.line.x1, data.line.y1)
