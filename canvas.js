@@ -151,10 +151,6 @@ function read_input_value() {
 
                 console.log(data.line, data.place)
 
-        /*         data.line.x2 = data.line.x1 + Number(form_angle_data.value)
-                data.place.x2 = data.line.x2
-                console.log("angle: ", data.line.x2) */
-
         }
     })
 
