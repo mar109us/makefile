@@ -127,6 +127,7 @@ function canvas_render() {
     }
 
  
+    
 
 
     canvas.style.position = "absolute"
