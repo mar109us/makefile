@@ -1,107 +1,151 @@
 const canvas = document.getElementById("canvas")
 const ctx = canvas.getContext("2d")
 
-
-
-
 onmousemove = function(e) {
     g.mouse_x = e.clientX
     g.mouse_y = e.clientY
 }
 
-let place = false
+let form_length_data = document.getElementById("box_set_length")
+form_length_data.style.width = "100px"
 
-let place_x1 = -100
-let place_y1 = -100
+let form_angle_data = document.getElementById("box_set_angle")
+form_angle_data.style.width = "100px"
 
-let place_x2 = -100
-let place_y2 = -100
-
-let line_x1 = -100
-let line_y1 = -100
-
-let line_x2 = -100
-let line_y2 = -100
-
-let click_count = 0
-
-const box_set_length = document.getElementById("box_set_length")
+let set_line_button = document.getElementById("set_line")
 
 const input = document.querySelectorAll('.input')
 
 function input_hide() {
-    input.forEach(each_input => {
-        each_input.style.position = "relative"
-        each_input.style.zIndex = "10"
-        each_input.style.visible = "false"
-        each_input.style.left = "-100"
-        each_input.style.top = "-100"
-        each_input.style.font = "20px sans-serif"
+    input.forEach(i => {
+        i.style.position = "relative"
+        i.style.zIndex = "10"
+        i.style.left = "-1000px"
+        i.style.top = "-1000px"
+        i.style.margin = "1px"
+        i.style.font = "20px sans-serif"
     })
 }
 
 function input_show() {
-    input.forEach(each_input => {
-        each_input.style.left = line_x1 + ((line_x2 - line_x1) / 2)
-
-        if (line_y1 > line_y2){
-            each_input.style.top = line_y1 + 5
-        }
-        if (line_y1 < line_y2) {
-            each_input.style.top = line_y2 + 5
-        }
-        
+    input.forEach(i => {
+        i.style.left = data.place.x1 - 50 + "px"
+        i.style.top = data.place.y1 + 80 + "px"     
     })
 }
 
-
-input_hide()
-
-
 canvas.addEventListener("click", () => {
 
-    click_count += 1
+    console.log("click_count: ", data.click_count)
 
-    if (click_count === 1) {
-        place_x1 = g.mouse_x
-        place_y1 = g.mouse_y
-
-        line_x1 = place_x1 + 3
-        line_y1 = place_y1 + 3
+    if (data.click_count === 0) {
+        init()
     }
 
-    if (click_count === 2) {
-        place_x2 = g.mouse_x
-        place_y2 = g.mouse_y
-
-        line_x2 = place_x2 + 3
-        line_y2 = place_y2 + 3
-
-        input_show()
+    if (data.click_to_progress_state === true) {
+        data.click_count += 1
     }
 
-    if (click_count > 2) {
-        click_count = 0
-        place_x1 = -100
-        place_y1 = -100
-        place_x2 = -100
-        place_y2 = -100
-        line_x1 = -100
-        line_y1 = -100
-        line_x2 = -100
-        line_y2 = -100
-        input_hide()
+    if (data.click_count === 1) {
+        state_show_input()
     }
+
+    if (data.click_count === 2) {
+        init()
+    }
+
+
+})
+
+const data = {
+    current_state: "",
+    click_count: 0,
+    place_active: false,
+    click_to_progress_state: true,
+    place: {x1: -1000, y1: -1000, x2: -1000, y2: -1000},
+    line: {x1: -1000, y1: -1000, x2: -1000, y2: -1000},
+    line_length: 0,
+    place_point_size: 6,
+    place_line_offset: 0
+}
+
+data.place_line_offset = data.place_point_size / 2
+
+const init_coords = {x1: -1000, y1: -1000, x2: -1000, y2: -1000}
+
+function init() {
+    data.current_state = init.name
+    console.log(data.current_state)
+
+    data.click_count = 0
+    data.place_active = false
+    Object.assign(data.place, init_coords)
+    Object.assign(data.line, init_coords)
+    input_hide()
+}
+init()
+
+function state_show_input() {
+    data.current_state = state_show_input.name
+    console.log(data.current_state)
+    data.click_to_progress_state = false
+
+    data.place = {
+        x1: g.mouse_x,
+        y1: g.mouse_y,
+        x2: g.mouse_x,
+        y2: g.mouse_y
+    }
+
+    data.line = {
+        x1: data.place.x1 + data.place_line_offset,
+        y1: data.place.y1 + data.place_line_offset,
+        x2: data.place.x2 + data.place_line_offset,
+        y2: data.place.y2 + data.place_line_offset
+    }
+
+    input_show()
+    read_input_value()
+    form_length_data.focus()
+}
+
+function read_input_value() {
+    data.current_state = read_input_value.name
+    console.log(data.current_state)
+            
+    data.line.x2 = data.line.x1 + Number(form_length_data.value)
+    data.place.x2 = data.line.x2
+
+    let radians = Number(form_angle_data.value) * (Math.PI / -180)
+
+    data.line.x2 = data.line.x1 + (Math.cos(radians) * Number(form_length_data.value))
+    data.line.y2 = data.line.y1 + (Math.sin(radians) * Number(form_length_data.value))
+
+    data.place.x2 = data.line.x1 + (Math.cos(radians) * Number(form_length_data.value)) - 3
+    data.place.y2 = data.line.y1 + (Math.sin(radians) * Number(form_length_data.value)) - 3
+}
+
+set_line_button.addEventListener("click", () => {
+    data.current_state = "set_line_button"
+    console.log(data.current_state)
+
+    console.log(data.line)
 })
 
 
-function canvas_render() {
+function state_set_line_length() {
+    data.current_state = state_set_line_length.name
+    console.log(data.current_state)
+}
 
-    if (click_count === 1) {
-    line_x2 = g.mouse_x
-    line_y2 = g.mouse_y
 
 
+
+
+
+//check angle
+
+/*     if (click_count === 5) {
 
     let angle = Math.round(Math.atan2(line_y1 - line_y2, line_x2 - line_x1) * (180 / Math.PI))
 
@@ -109,26 +153,10 @@ function canvas_render() {
         angle += 360
     }
 
-/*    console.log(angle) */
+    console.log(angle)
+ */
 
-
-    }
-
-    if (click_count === 2) {
-        let radians = 360 * (Math.PI / 180)
-
-        let length = 100
-
-        line_x2 = line_x1 + (Math.cos(radians) * length)
-        line_y2 = line_y1 + (Math.sin(radians) * length)
-
-        place_x2 = line_x1 + (Math.cos(radians) * length) - 3
-        place_y2 = line_y1 + (Math.sin(radians) * length) - 3
-    }
-
- 
-
-
+function canvas_render() {
 
     canvas.style.position = "absolute"
     canvas.style.zIndex = "1"
@@ -139,16 +167,18 @@ function canvas_render() {
     canvas.width = g.max_width
     canvas.height = g.max_height
 
-    ctx.fillStyle = "rgb(115, 172, 194)"
-    ctx.fillRect(place_x1, place_y1, 6, 6)
-    ctx.fillRect(place_x2, place_y2, 6, 6)
-
     ctx.beginPath()
-    ctx.moveTo(line_x1, line_y1)
-    ctx.lineTo(line_x2, line_y2)
+    ctx.moveTo(data.line.x1, data.line.y1)
+    ctx.lineTo(data.line.x2, data.line.y2)
     ctx.strokeStyle = "rgb(115, 172, 194)"
     ctx.stroke()
+    
+    ctx.fillStyle = "rgb(0, 183, 255)"
+    ctx.fillRect(data.place.x1, data.place.y1, data.place_point_size, data.place_point_size)
+    ctx.fillRect(data.place.x2, data.place.y2, data.place_point_size, data.place_point_size)
+
 }
 
 
 
+function point_to_point()
