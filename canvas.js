@@ -29,8 +29,8 @@ function input_hide() {
 
 function input_show() {
     input.forEach(i => {
-        i.style.left = data.place.x1 + "px"
-        i.style.top = data.place.y1 + "px"     
+        i.style.left = data.place.x1 - 50 + "px"
+        i.style.top = data.place.y1 + 80 + "px"     
     })
 }
 
@@ -74,7 +74,6 @@ data.place_line_offset = data.place_point_size / 2
 const init_coords = {x1: -1000, y1: -1000, x2: -1000, y2: -1000}
 
 function init() {
-    data.current_state = ""
     data.current_state = init.name
     console.log(data.current_state)
 
@@ -87,7 +86,6 @@ function init() {
 init()
 
 function state_show_input() {
-    data.current_state = ""
     data.current_state = state_show_input.name
     console.log(data.current_state)
     data.click_to_progress_state = false
@@ -111,10 +109,7 @@ function state_show_input() {
     form_length_data.focus()
 }
 
-
-
 function read_input_value() {
-    data.current_state = ""
     data.current_state = read_input_value.name
     console.log(data.current_state)
             
@@ -128,9 +123,6 @@ function read_input_value() {
 
     data.place.x2 = data.line.x1 + (Math.cos(radians) * Number(form_length_data.value)) - 3
     data.place.y2 = data.line.y1 + (Math.sin(radians) * Number(form_length_data.value)) - 3
-
-    
-
 }
 
 set_line_button.addEventListener("click", () => {
@@ -138,7 +130,6 @@ set_line_button.addEventListener("click", () => {
     console.log(data.current_state)
 
     console.log(data.line)
-
 })
 
 
@@ -146,34 +137,6 @@ function state_set_line_length() {
     data.current_state = state_set_line_length.name
     console.log(data.current_state)
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -192,10 +155,6 @@ function state_set_line_length() {
 
     console.log(angle)
  */
-
-
-
-
 
 function canvas_render() {
 
@@ -222,3 +181,4 @@ function canvas_render() {
 
 
 
+function point_to_point()

@@ -39,10 +39,10 @@ const button_download = document.getElementById("button_download")
 const buttons = document.querySelectorAll('.button')
 
 buttons.forEach(b => {
-    b.style.position = "relative"
+    b.style.position = "absolute"
     b.style.zIndex = "10"
-    b.style.left = "0"
-    b.style.top = "0"
+    b.style.bottom = "5"
+    b.style.right = "5"
     b.style.font = "20px sans-serif"
     
 })
