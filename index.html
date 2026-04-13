@@ -12,10 +12,10 @@
     <button id="button_download" class="button">Download</button>
 
     
-    <form id="form_input_length" oninput="read_input_value()">
+    <form>
         <div>
-            <input type="number" placeholder="Length" id="box_set_length" class="input">
-            <input type="number" placeholder="Angle" id="box_set_angle" class="input">
+            <input type="number" placeholder="Length" id="box_set_length" class="input" oninput="read_input_value()">
+            <input type="number" placeholder="Angle" id="box_set_angle" class="input" oninput="read_input_value()">
             <input type="button" id="set_line" class="input" value="Set">
         </div>
     </form>

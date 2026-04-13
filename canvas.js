@@ -14,16 +14,6 @@ form_angle_data.style.width = "100px"
 
 let set_line_button = document.getElementById("set_line")
 
-/* function finalize_line() {
-
-    set_line_button.addEventListener("submit", () => { 
-        
-        if (set_line_button){
-        console.log("hello") 
-        }
-})
-} */
-
 const input = document.querySelectorAll('.input')
 
 function input_hide() {
@@ -46,7 +36,7 @@ function input_show() {
 
 canvas.addEventListener("click", () => {
 
-console.log(data.click_count)
+    console.log("click_count: ", data.click_count)
 
     if (data.click_count === 0) {
         init()
@@ -84,6 +74,7 @@ data.place_line_offset = data.place_point_size / 2
 const init_coords = {x1: -1000, y1: -1000, x2: -1000, y2: -1000}
 
 function init() {
+    data.current_state = ""
     data.current_state = init.name
     console.log(data.current_state)
 
@@ -93,8 +84,10 @@ function init() {
     Object.assign(data.line, init_coords)
     input_hide()
 }
+init()
 
 function state_show_input() {
+    data.current_state = ""
     data.current_state = state_show_input.name
     console.log(data.current_state)
     data.click_to_progress_state = false
@@ -123,8 +116,7 @@ function state_show_input() {
 function read_input_value() {
     data.current_state = ""
     data.current_state = read_input_value.name
-
-
+    console.log(data.current_state)
             
     data.line.x2 = data.line.x1 + Number(form_length_data.value)
     data.place.x2 = data.line.x2
@@ -137,9 +129,17 @@ function read_input_value() {
     data.place.x2 = data.line.x1 + (Math.cos(radians) * Number(form_length_data.value)) - 3
     data.place.y2 = data.line.y1 + (Math.sin(radians) * Number(form_length_data.value)) - 3
 
+    
 
 }
 
+set_line_button.addEventListener("click", () => {
+    data.current_state = "set_line_button"
+    console.log(data.current_state)
+
+    console.log(data.line)
+
+})
 
 
 function state_set_line_length() {
