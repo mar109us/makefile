@@ -12,10 +12,6 @@ form_length_data.style.width = "100px"
 let form_angle_data = document.getElementById("box_set_angle")
 form_angle_data.style.width = "100px"
 
-let submit_length = document.getElementById("form_input_length")
-
-let submit_angle = document.getElementById("form_input_angle")
-
 const input = document.querySelectorAll('.input')
 
 function input_hide() {
@@ -77,8 +73,6 @@ function init() {
     Object.assign(data.place, init_coords)
     Object.assign(data.line, init_coords)
     input_hide()
-    submit_length.reset()
-    submit_angle.reset()
 }
 init()
 
@@ -106,56 +100,35 @@ function state_show_input() {
     form_length_data.focus()
 }
 
+
+
 function read_input_value() {
     data.current_state = ""
     data.current_state = read_input_value.name
 
-    form_length_data.addEventListener("focus", (e) => {
 
-        e.preventDefault()
+            
+    data.line.x2 = data.line.x1 + Number(form_length_data.value)
+    data.place.x2 = data.line.x2
+    console.log("length: ", data.line.x2)
 
-        if (form_length_data.focus) {
+    let radians = Number(form_angle_data.value) * (Math.PI / -180)
 
-        }
-    })
+    
+    console.log("length in angle calc: ", Number(form_length_data.value))
 
-    submit_length.addEventListener("submit", (e) => {
+    data.line.x2 = data.line.x1 + (Math.cos(radians) * Number(form_length_data.value))
+    data.line.y2 = data.line.y1 + (Math.sin(radians) * Number(form_length_data.value))
 
-        e.preventDefault()
+    data.place.x2 = data.line.x1 + (Math.cos(radians) * Number(form_length_data.value)) - 3
+    data.place.y2 = data.line.y1 + (Math.sin(radians) * Number(form_length_data.value)) - 3
 
-        if (submit_length) {
-            data.line.x2 = data.line.x1 + Number(form_length_data.value)
-            data.place.x2 = data.line.x2
-            console.log("length: ", data.line.x2)
-
-        }
-    })
-
-    submit_angle.addEventListener("submit", (e) => {
-
-        e.preventDefault()
-
-            if (submit_angle) {
-                console.log("angle: ", Number(form_angle_data.value))
-
-                let radians = Number(form_angle_data.value) * (Math.PI / -180)
-
-                
-                console.log("length in angle calc: ", Number(form_length_data.value))
-
-                data.line.x2 = data.line.x1 + (Math.cos(radians) * Number(form_length_data.value))
-                data.line.y2 = data.line.y1 + (Math.sin(radians) * Number(form_length_data.value))
-
-                data.place.x2 = data.line.x1 + (Math.cos(radians) * Number(form_length_data.value)) - 3
-                data.place.y2 = data.line.y1 + (Math.sin(radians) * Number(form_length_data.value)) - 3
-
-                console.log(data.line, data.place)
-
-        }
-    })
+    console.log(data.line, data.place)
 
 
 }
+
+
 
 function state_set_line_length() {
     data.current_state = state_set_line_length.name
@@ -196,15 +169,7 @@ let init_angle = 0
 
 
 
-
-
-
-
-
-
-
-
-function canvas_render() {
+//check angle
 
 /*     if (click_count === 5) {
 
@@ -215,24 +180,13 @@ function canvas_render() {
     }
 
     console.log(angle)
+ */
 
 
-    }
 
-    if (click_count === 5) {
-        let radians = 360 * (Math.PI / 180)
 
-        let length = 100
 
-        line_x2 = line_x1 + (Math.cos(radians) * length)
-        line_y2 = line_y1 + (Math.sin(radians) * length)
-
-        place_x2 = line_x1 + (Math.cos(radians) * length) - 3
-        place_y2 = line_y1 + (Math.sin(radians) * length) - 3
-    } */
-
- 
-
+function canvas_render() {
 
     canvas.style.position = "absolute"
     canvas.style.zIndex = "1"

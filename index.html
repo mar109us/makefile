@@ -12,17 +12,16 @@
     <button id="button_download" class="button">Download</button>
 
     
-    <form id="form_input_length">
+    <form id="form_input_length" oninput="read_input_value()">
         <div>
             <input type="number" placeholder="Length" id="box_set_length" class="input">
-            <input type="submit" id="submit_length" class="input">
+            <input type="submit" id="submit_length" class="input" value="Set">
         </div>
     </form>
 
-    <form id="form_input_angle">
+    <form id="form_input_angle" oninput="read_input_value()">
         <div>
             <input type="number" placeholder="Angle" id="box_set_angle" class="input">
-            <input type="submit" id="submit_angle" class="input">
         </div>
     </form>
     
