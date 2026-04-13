@@ -84,7 +84,7 @@ function state_show_input() {
     data.place = {
         x1: g.mouse_x,
         y1: g.mouse_y,
-        x2: g.mouse_x + init_length,
+        x2: g.mouse_x,
         y2: g.mouse_y
     }
 
@@ -135,8 +135,7 @@ function state_set_line_length() {
     console.log(data.current_state)
 }
 
-let init_length = 200
-let init_angle = 0
+
 
 
 
