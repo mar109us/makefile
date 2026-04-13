@@ -12,6 +12,18 @@ form_length_data.style.width = "100px"
 let form_angle_data = document.getElementById("box_set_angle")
 form_angle_data.style.width = "100px"
 
+let set_line_button = document.getElementById("set_line")
+
+/* function finalize_line() {
+
+    set_line_button.addEventListener("submit", () => { 
+        
+        if (set_line_button){
+        console.log("hello") 
+        }
+})
+} */
+
 const input = document.querySelectorAll('.input')
 
 function input_hide() {
@@ -34,18 +46,25 @@ function input_show() {
 
 canvas.addEventListener("click", () => {
 
-    if (data.click_to_progress_state === true) {
+console.log(data.click_count)
 
-        data.click_count += 1
-
-        if (data.click_count === 1) {
-            state_show_input()
-        }
-
-        if (data.click_count === 2) {
-            init()
-        }
+    if (data.click_count === 0) {
+        init()
     }
+
+    if (data.click_to_progress_state === true) {
+        data.click_count += 1
+    }
+
+    if (data.click_count === 1) {
+        state_show_input()
+    }
+
+    if (data.click_count === 2) {
+        init()
+    }
+
+
 })
 
 const data = {
@@ -53,8 +72,8 @@ const data = {
     click_count: 0,
     place_active: false,
     click_to_progress_state: true,
-    place: {x1: 0, y1: 0, x2: 0, y2: 0},
-    line: {x1: 0, y1: 0, x2: 0, y2: 0},
+    place: {x1: -1000, y1: -1000, x2: -1000, y2: -1000},
+    line: {x1: -1000, y1: -1000, x2: -1000, y2: -1000},
     line_length: 0,
     place_point_size: 6,
     place_line_offset: 0
@@ -62,7 +81,7 @@ const data = {
 
 data.place_line_offset = data.place_point_size / 2
 
-const init_coords = {x1: -100, y1: -100, x2: -100, y2: -100}
+const init_coords = {x1: -1000, y1: -1000, x2: -1000, y2: -1000}
 
 function init() {
     data.current_state = init.name
@@ -74,7 +93,6 @@ function init() {
     Object.assign(data.line, init_coords)
     input_hide()
 }
-init()
 
 function state_show_input() {
     data.current_state = state_show_input.name
@@ -110,20 +128,14 @@ function read_input_value() {
             
     data.line.x2 = data.line.x1 + Number(form_length_data.value)
     data.place.x2 = data.line.x2
-    console.log("length: ", data.line.x2)
 
     let radians = Number(form_angle_data.value) * (Math.PI / -180)
-
-    
-    console.log("length in angle calc: ", Number(form_length_data.value))
 
     data.line.x2 = data.line.x1 + (Math.cos(radians) * Number(form_length_data.value))
     data.line.y2 = data.line.y1 + (Math.sin(radians) * Number(form_length_data.value))
 
     data.place.x2 = data.line.x1 + (Math.cos(radians) * Number(form_length_data.value)) - 3
     data.place.y2 = data.line.y1 + (Math.sin(radians) * Number(form_length_data.value)) - 3
-
-    console.log(data.line, data.place)
 
 
 }
