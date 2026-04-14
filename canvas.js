@@ -181,4 +181,4 @@ function canvas_render() {
 
 
 
-function point_to_point()
+/* function point_to_point() */
