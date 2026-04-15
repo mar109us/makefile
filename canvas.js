@@ -121,8 +121,8 @@ function read_input_value() {
     data.line.x2 = data.line.x1 + (Math.cos(radians) * Number(form_length_data.value))
     data.line.y2 = data.line.y1 + (Math.sin(radians) * Number(form_length_data.value))
 
-    data.place.x2 = data.line.x1 + (Math.cos(radians) * Number(form_length_data.value)) - 3
-    data.place.y2 = data.line.y1 + (Math.sin(radians) * Number(form_length_data.value)) - 3
+    data.place.x2 = data.line.x1 + (Math.cos(radians) * Number(form_length_data.value)) - data.place_line_offset
+    data.place.y2 = data.line.y1 + (Math.sin(radians) * Number(form_length_data.value)) - data.place_line_offset
 }
 
 set_line_button.addEventListener("click", () => {
@@ -130,34 +130,43 @@ set_line_button.addEventListener("click", () => {
     console.log(data.current_state)
 
     console.log(data.line)
+
+    new line(data.line.x1, data.line.y1, data.line.x2, data.line.y2, canvas)
+    /* init() */
+        console.log(lines)
 })
 
+let lines = []
 
-function state_set_line_length() {
-    data.current_state = state_set_line_length.name
-    console.log(data.current_state)
-}
+class line {
+    constructor(line_x1, line_y1, line_x2, line_y2, canvas) {
+        this.line_x1 = line_x1
+        this.line_y1 = line_y1
+        this.line_x2 = line_x2
+        this.line_y2 = line_y2
+
+        this.canvas = canvas
+        this.ctx = this.canvas.getContext("2d")
 
 
+        lines.push(this)   
 
-
-
-
-//check angle
-
-/*     if (click_count === 5) {
-
-    let angle = Math.round(Math.atan2(line_y1 - line_y2, line_x2 - line_x1) * (180 / Math.PI))
-
-    if (angle < 0) {
-        angle += 360
     }
 
-    console.log(angle)
- */
+    loop() {
+
+        
+
+    this.ctx.beginPath()
+    this.ctx.moveTo(this.line_x1, this.line_y1)
+    this.ctx.lineTo(this.line_x2, this.line_y2)
+    this.ctx.strokeStyle = "rgb(115, 172, 194)"
+    this.ctx.stroke()
+    }
+
+}
 
 function canvas_render() {
-
     canvas.style.position = "absolute"
     canvas.style.zIndex = "1"
 
@@ -177,8 +186,13 @@ function canvas_render() {
     ctx.fillRect(data.place.x1, data.place.y1, data.place_point_size, data.place_point_size)
     ctx.fillRect(data.place.x2, data.place.y2, data.place_point_size, data.place_point_size)
 
+
+    // stored lines
+        lines.forEach(l => {
+        l.loop()
+    })
+
+
+    line.loop
+
 }
-
-
-
-/* function point_to_point() */

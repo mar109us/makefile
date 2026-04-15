@@ -8,26 +8,55 @@
 
             Current
 
-1
+1. save line and set new line
 
-2
+2. only 1 point per intersect
 
     ____________________________
 
             Next
 
-1
+1.
 
-2
+2.
 
     ____________________________
 
             Future
 
-1
+1.
 
-2
+2.
 
-3
+3.
 
-4
+4.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//check angle
+
+/*     if (click_count === 5) {
+
+    let angle = Math.round(Math.atan2(line_y1 - line_y2, line_x2 - line_x1) * (180 / Math.PI))
+
+    if (angle < 0) {
+        angle += 360
+    }
+
+    console.log(angle)
+ */
