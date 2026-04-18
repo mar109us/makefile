@@ -134,7 +134,9 @@ set_line_button.addEventListener("click", () => {
     init()
 })
 
-let lines = []
+const lines = []
+
+const line_set = new Set
 
 class line {
     constructor(line_x1, line_y1, line_x2, line_y2, canvas) {
@@ -155,6 +157,24 @@ class line {
         this.ctx.lineTo(this.line_x2, this.line_y2)
         this.ctx.strokeStyle = "rgb(115, 172, 194)"
         this.ctx.stroke()
+
+        lines.forEach(instance => {
+        
+            if (instance === this.line) {}
+
+            else {
+
+                if (this.line_x1 != instance.line_x1 && this.line_x1 != instance.line_x2) {
+                    console.log("no duplicate")
+                }
+
+                else if (this.line_x2 != instance.line_x1 && this.line_x2 != instance.line_x2) {
+                    console.log("no duplicate")
+                }
+
+            }
+        })
+        
     }
 }
 
