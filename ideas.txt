@@ -8,9 +8,9 @@
 
             Current
 
-1. save line and set new line
+1. only 1 point per intersect
 
-2. only 1 point per intersect
+2. 
 
     ____________________________
 
@@ -30,8 +30,11 @@
 
 3.
 
+    ____________________________
 
+            Done
 
+    save line and set new line 
 
 
 

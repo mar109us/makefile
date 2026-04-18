@@ -38,10 +38,6 @@ canvas.addEventListener("click", () => {
 
     console.log("click_count: ", data.click_count)
 
-    if (data.click_count === 0) {
-        init()
-    }
-
     if (data.click_to_progress_state === true) {
         data.click_count += 1
     }
@@ -79,8 +75,11 @@ function init() {
 
     data.click_count = 0
     data.place_active = false
+    data.click_to_progress_state = true
     Object.assign(data.place, init_coords)
     Object.assign(data.line, init_coords)
+    form_angle_data.value = "" 
+    form_length_data.value = ""
     input_hide()
 }
 init()
@@ -132,8 +131,7 @@ set_line_button.addEventListener("click", () => {
     console.log(data.line)
 
     new line(data.line.x1, data.line.y1, data.line.x2, data.line.y2, canvas)
-    /* init() */
-        console.log(lines)
+    init()
 })
 
 let lines = []
@@ -148,22 +146,16 @@ class line {
         this.canvas = canvas
         this.ctx = this.canvas.getContext("2d")
 
-
         lines.push(this)   
-
     }
 
     loop() {
-
-        
-
-    this.ctx.beginPath()
-    this.ctx.moveTo(this.line_x1, this.line_y1)
-    this.ctx.lineTo(this.line_x2, this.line_y2)
-    this.ctx.strokeStyle = "rgb(115, 172, 194)"
-    this.ctx.stroke()
+        this.ctx.beginPath()
+        this.ctx.moveTo(this.line_x1, this.line_y1)
+        this.ctx.lineTo(this.line_x2, this.line_y2)
+        this.ctx.strokeStyle = "rgb(115, 172, 194)"
+        this.ctx.stroke()
     }
-
 }
 
 function canvas_render() {
@@ -176,6 +168,7 @@ function canvas_render() {
     canvas.width = g.max_width
     canvas.height = g.max_height
 
+    // 
     ctx.beginPath()
     ctx.moveTo(data.line.x1, data.line.y1)
     ctx.lineTo(data.line.x2, data.line.y2)
@@ -186,13 +179,8 @@ function canvas_render() {
     ctx.fillRect(data.place.x1, data.place.y1, data.place_point_size, data.place_point_size)
     ctx.fillRect(data.place.x2, data.place.y2, data.place_point_size, data.place_point_size)
 
-
     // stored lines
-        lines.forEach(l => {
+    lines.forEach(l => {
         l.loop()
     })
-
-
-    line.loop
-
 }
