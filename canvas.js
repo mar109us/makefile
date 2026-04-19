@@ -136,7 +136,8 @@ set_line_button.addEventListener("click", () => {
 
 const lines = []
 
-const line_set = new Set
+const line_start_point = new Set
+const line_end_point = new Set
 
 class line {
     constructor(line_x1, line_y1, line_x2, line_y2, canvas) {
@@ -148,7 +149,19 @@ class line {
         this.canvas = canvas
         this.ctx = this.canvas.getContext("2d")
 
-        lines.push(this)   
+        lines.push(this)
+
+        this.point_1 = this.line_x1.toString() + " " + this.line_y1.toString()
+        this.point_2 = this.line_x2.toString() + " " + this.line_y2.toString()
+        
+
+        this.start_point = this.point_1
+        this.end_point = this.point_2
+
+        line_start_point.add(this.start_point)
+        line_end_point.add(this.end_point)
+
+        console.log(line_start_point, line_end_point)
     }
 
     loop() {
@@ -158,23 +171,6 @@ class line {
         this.ctx.strokeStyle = "rgb(115, 172, 194)"
         this.ctx.stroke()
 
-        lines.forEach(instance => {
-        
-            if (instance === this.line) {}
-
-            else {
-
-                if (this.line_x1 != instance.line_x1 && this.line_x1 != instance.line_x2) {
-                    console.log("no duplicate")
-                }
-
-                else if (this.line_x2 != instance.line_x1 && this.line_x2 != instance.line_x2) {
-                    console.log("no duplicate")
-                }
-
-            }
-        })
-        
     }
 }
 
