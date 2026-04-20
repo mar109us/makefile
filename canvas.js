@@ -158,8 +158,34 @@ class line {
         this.start_point = this.point_1
         this.end_point = this.point_2
 
+        let start_point_size = line_start_point.size
+        let end_point_size = line_end_point.size
+
+        this.start_set_point = 0
+        this.end_set_point = 0
+
         line_start_point.add(this.start_point)
         line_end_point.add(this.end_point)
+
+        if (start_point_size < line_start_point.size) {
+            console.log("not duplicate start point")
+            this.start_set_point = 1
+        }
+
+        if (start_point_size === line_start_point.size) {
+            console.log("duplicate start point")
+            this.start_set_point = 0
+        }
+
+        if (end_point_size < line_end_point.size) {
+            console.log("not duplicate end point")
+            this.end_set_point = 1
+        }
+
+        if (end_point_size === line_end_point.size) {
+            console.log("duplicate end point")
+            this.end_set_point = 0
+        }
 
         console.log(line_start_point, line_end_point)
     }
@@ -170,6 +196,16 @@ class line {
         this.ctx.lineTo(this.line_x2, this.line_y2)
         this.ctx.strokeStyle = "rgb(115, 172, 194)"
         this.ctx.stroke()
+
+        if (this.start_set_point === 1) {
+            this.ctx.fillStyle = "rgb(0, 183, 255)"
+            this.ctx.fillRect(this.line_x1, this.line_y1, data.place_point_size, data.place_point_size)
+        }
+
+        if (this.end_set_point === 1) {
+            this.ctx.fillStyle = "rgb(0, 183, 255)"
+            this.ctx.fillRect(this.line_x2, this.line_y2, data.place_point_size, data.place_point_size)
+        }
 
     }
 }
